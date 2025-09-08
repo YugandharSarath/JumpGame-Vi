@@ -1,0 +1,387 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.app-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.app-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.jump-game-vi {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.controls {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 4px solid #667eea;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-group input:invalid {
+    border-color: #dc3545;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.calculate-btn, .reset-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.calculate-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.calculate-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.calculate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #dc3545;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.result-section {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 4px solid #28a745;
+}
+
+.result h3 {
+    margin: 0 0 15px 0;
+    color: #155724;
+    font-size: 1.5rem;
+}
+
+.score {
+    color: #28a745;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+.path-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #c3e6cb;
+}
+
+.path-section h4 {
+    color: #155724;
+    margin-bottom: 15px;
+}
+
+.path-info {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+}
+
+.path-info p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.visualization {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 4px solid #17a2b8;
+}
+
+.visualization h4 {
+    color: #495057;
+    margin-bottom: 20px;
+}
+
+.array-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.array-cell {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 60px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.array-cell.highlighted {
+    background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+    border-color: #e17055;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(225, 112, 85, 0.3);
+}
+
+.array-cell.positive {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.array-cell.negative {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.cell-index {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.cell-value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.jump-arrows {
+    position: relative;
+    height: 30px;
+    margin-top: 15px;
+}
+
+.jump-arrow {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e17055;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.examples {
+    background: #e9ecef;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #6f42c1;
+}
+
+.examples h4 {
+    color: #495057;
+    margin-bottom: 15px;
+}
+
+.example-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.example-btn {
+    background: #6f42c1;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.example-btn:hover {
+    background: #5a32a3;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .app {
+        padding: 10px;
+    }
+
+    .app-header h1 {
+        font-size: 2rem;
+    }
+
+    .jump-game-vi {
+        padding: 20px;
+    }
+
+    .controls {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .calculate-btn, .reset-btn {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .array-display {
+        gap: 8px;
+    }
+
+    .array-cell {
+        min-width: 50px;
+        padding: 8px;
+    }
+
+    .example-buttons {
+        flex-direction: column;
+    }
+
+    .example-btn {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .app-header p {
+        font-size: 1rem;
+    }
+
+    .jump-game-vi {
+        padding: 15px;
+    }
+
+    .controls, .result-section, .visualization, .examples {
+        padding: 15px;
+    }
+
+    .array-cell {
+        min-width: 45px;
+        padding: 6px;
+        font-size: 14px;
+    }
+
+    .cell-value {
+        font-size: 14px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-section, .error {
+    animation: fadeIn 0.5s ease-out;
+}
+
+button:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}

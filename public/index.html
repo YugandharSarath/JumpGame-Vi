@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jump Game VI</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.5/babel.min.js"></script>
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .app-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .app-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .app-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .jump-game-vi {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .calculate-btn, .reset-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .calculate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .calculate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #28a745;
+        }
+
+        .result h3 {
+            margin: 0 0 15px 0;
+            color: #155724;
+            font-size: 1.5rem;
+        }
+
+        .score {
+            color: #28a745;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .path-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #c3e6cb;
+        }
+
+        .path-section h4 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+
+        .path-info {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .path-info p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .visualization {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .visualization h4 {
+            color: #495057;
+            margin-bottom: 20px;
+        }
+
+        .array-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .array-cell {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 10px;
+            min-width: 60px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .array-cell.highlighted {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border-color: #e17055;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 112, 85, 0.3);
+        }
+
+        .array-cell.positive {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .array-cell.negative {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .cell-index {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .cell-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .examples {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #6f42c1;
+        }
+
+        .examples h4 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .example-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .example-btn {
+            background: #6f42c1;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .example-btn:hover {
+            background: #5a32a3;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .app {
+                padding: 10px;
+            }
+
+            .app-header h1 {
+                font-size: 2rem;
+            }
+
+            .jump-game-vi {
+                padding: 20px;
+            }
+
+            .controls {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .calculate-btn, .reset-btn {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .array-display {
+                gap: 8px;
+            }
+
+            .array-cell {
+                min-width: 50px;
+                padding: 8px;
+            }
+
+            .example-buttons {
+                flex-direction: column;
+            }
+
+            .example-btn {
+                width: 100%;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function maxResult(nums, k) {
+            if (!nums || nums.length === 0) return 0;
+            if (nums.length === 1) return nums[0];
+
+            const n = nums.length;
+            const dp = new Array(n).fill(-Infinity);
+            dp[0] = nums[0];
+
+            const deque = [0];
+
+            for (let i = 1; i < n; i++) {
+
+                while (deque.length > 0 && deque[0] < i - k) {
+                    deque.shift();
+                }
+
+                if (deque.length > 0) {
+                    dp[i] = dp[deque[0]] + nums[i];
+                }
+
+                while (deque.length > 0 && dp[deque[deque.length - 1]] <= dp[i]) {
+                    deque.pop();
+                }
+
+                deque.push(i);
+            }
+
+            return dp[n - 1];
+        }
+
+        function findOptimalPath(nums, k) {
+            if (!nums || nums.length === 0) return [];
+            if (nums.length === 1) return [0];
+
+            const n = nums.length;
+            const dp = new Array(n).fill(-Infinity);
+            const parent = new Array(n).fill(-1);
+            dp[0] = nums[0];
+
+            const deque = [0];
+
+            for (let i = 1; i < n; i++) {
+                while (deque.length > 0 && deque[0] < i - k) {
+                    deque.shift();
+                }
+
+                if (deque.length > 0) {
+                    dp[i] = dp[deque[0]] + nums[i];
+                    parent[i] = deque[0];
+                }
+
+                while (deque.length > 0 && dp[deque[deque.length - 1]] <= dp[i]) {
+                    deque.pop();
+                }
+
+                deque.push(i);
+            }
+
+            const path = [];
+            let current = n - 1;
+            while (current !== -1) {
+                path.unshift(current);
+                current = parent[current];
+            }
+
+            return path;
+        }
+
+        function JumpGameVI() {
+            const [numsInput, setNumsInput] = useState('[1,-1,-2,4,-7,3]');
+            const [kInput, setKInput] = useState('2');
+            const [result, setResult] = useState(null);
+            const [path, setPath] = useState([]);
+            const [error, setError] = useState('');
+            const [isCalculating, setIsCalculating] = useState(false);
+
+            const handleCalculate = () => {
+                setError('');
+                setIsCalculating(true);
+
+                try {
+
+                    const nums = JSON.parse(numsInput);
+                    const k = parseInt(kInput);
+
+                    if (!Array.isArray(nums)) {
+                        throw new Error('Numbers must be an array');
+                    }
+
+                    if (nums.length === 0) {
+                        throw new Error('Array cannot be empty');
+                    }
+
+                    if (nums.length > 100000 || k > 100000) {
+                        throw new Error('Array length and k must be ≤ 100,000');
+                    }
+
+                    if (k < 1) {
+                        throw new Error('k must be at least 1');
+                    }
+
+                    if (!nums.every(num => Number.isInteger(num) && num >= -10000 && num <= 10000)) {
+                        throw new Error('All numbers must be integers between -10,000 and 10,000');
+                    }
+
+                    const maxScore = maxResult(nums, k);
+                    const optimalPath = findOptimalPath(nums, k);
+
+                    setResult(maxScore);
+                    setPath(optimalPath);
+
+                } catch (err) {
+                    setError(err.message);
+                    setResult(null);
+                    setPath([]);
+                } finally {
+                    setIsCalculating(false);
+                }
+            };
+
+            const handleReset = () => {
+                setNumsInput('[1,-1,-2,4,-7,3]');
+                setKInput('2');
+                setResult(null);
+                setPath([]);
+                setError('');
+            };
+
+            const parseNums = () => {
+                try {
+                    return JSON.parse(numsInput);
+                } catch {
+                    return [];
+                }
+            };
+
+            const nums = parseNums();
+
+            return (
+                <div className="jump-game-vi">
+                    <div className="controls">
+                        <div className="input-group">
+                            <label htmlFor="nums-input">Array (JSON format):</label>
+                            <input
+                                id="nums-input"
+                                data-testid="nums-input"
+                                type="text"
+                                value={numsInput}
+                                onChange={(e) => setNumsInput(e.target.value)}
+                                placeholder="[1,-1,-2,4,-7,3]"
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label htmlFor="k-input">Max Jump Distance (k):</label>
+                            <input
+                                id="k-input"
+                                data-testid="k-input"
+                                type="number"
+                                value={kInput}
+                                onChange={(e) => setKInput(e.target.value)}
+                                min="1"
+                                placeholder="2"
+                            />
+                        </div>
+
+                        <div className="button-group">
+                            <button
+                                data-testid="calculate-button"
+                                onClick={handleCalculate}
+                                disabled={isCalculating}
+                                className="calculate-btn"
+                            >
+                                {isCalculating ? 'Calculating...' : 'Calculate Maximum Score'}
+                            </button>
+
+                            <button
+                                data-testid="reset-button"
+                                onClick={handleReset}
+                                className="reset-btn"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    {error && (
+                        <div className="error" data-testid="error-message">
+                            <strong>Error:</strong> {error}
+                        </div>
+                    )}
+
+                    {result !== null && !error && (
+                        <div className="result-section">
+                            <div className="result" data-testid="result-display">
+                                <h3>Maximum Score: <span className="score">{result}</span></h3>
+                            </div>
+
+                            {path.length > 0 && (
+                                <div className="path-section" data-testid="path-display">
+                                    <h4>Optimal Path:</h4>
+                                    <div className="path-info">
+                                        <p>Indices: [{path.join(' → ')}]</p>
+                                        <p>Values: [{path.map(i => nums[i]).join(' → ')}]</p>
+                                        <p>Path Sum: {path.map(i => nums[i]).reduce((sum, val) => sum + val, 0)}</p>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    <div className="visualization" data-testid="visualization">
+                        <h4>Array Visualization:</h4>
+                        <div className="array-display">
+                            {Array.isArray(nums) && nums.length > 0 && nums.map((num, index) => (
+                                <div
+                                    key={index}
+                                    className={`array-cell ${path.includes(index) ? 'highlighted' : ''} ${num >= 0 ? 'positive' : 'negative'}`}
+                                    data-testid={`array-cell-${index}`}
+                                >
+                                    <div className="cell-index">{index}</div>
+                                    <div className="cell-value">{num}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="examples">
+                        <h4>Quick Examples:</h4>
+                        <div className="example-buttons">
+                            <button
+                                className="example-btn"
+                                onClick={() => {
+                                    setNumsInput('[1,-1,-2,4,-7,3]');
+                                    setKInput('2');
+                                }}
+                                data-testid="example-1"
+                            >
+                                Example 1 (k=2)
+                            </button>
+                            <button
+                                className="example-btn"
+                                onClick={() => {
+                                    setNumsInput('[10,-5,-2,4,0,3]');
+                                    setKInput('3');
+                                }}
+                                data-testid="example-2"
+                            >
+                                Example 2 (k=3)
+                            </button>
+                            <button
+                                className="example-btn"
+                                onClick={() => {
+                                    setNumsInput('[1,-5,-20,4,-1,3,-6,-3]');
+                                    setKInput('2');
+                                }}
+                                data-testid="example-3"
+                            >
+                                Example 3 (k=2)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <div className="app">
+                    <header className="app-header">
+                        <h1>Jump Game VI Solver</h1>
+                        <p>Find the maximum score by jumping through the array</p>
+                    </header>
+                    <main className="app-main">
+                        <JumpGameVI />
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>
